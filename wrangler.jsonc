@@ -1,0 +1,13 @@
+{
+  "name": "faros-website",
+  "compatibility_date": "2026-12-01",
+  // Static site only: no Worker script, just the files in public/.
+  "assets": {
+    "directory": "./public"
+  },
+  // Replaces the GitHub Pages CNAME. The faros.sh zone must be in the
+  // Cloudflare account you deploy from.
+  "routes": [
+    { "pattern": "faros.sh", "custom_domain": true }
+  ]
+}
