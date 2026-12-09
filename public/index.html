@@ -16,7 +16,7 @@
 <style>
 /*
  * Neutral product-page surfaces with the app's teal as the one action colour.
- * Amber is kept only for the lantern in the mark and the reviewer's avatar.
+ * Amber is kept only for the lantern: the mark, the agent's avatar and the packets in the diagram.
  */
 @font-face {
   font-family: "Archivo";
@@ -49,8 +49,6 @@
   --accent-ink: #0c5a73;
   --accent-soft: rgba(12, 90, 115, 0.08);
   --accent-line: rgba(12, 90, 115, 0.3);
-  --glow: rgba(12, 90, 115, 0.13);
-  --grid: rgba(0, 0, 0, 0.05);
   --beam: #d18a00;
   --ok: #067246;
   --ok-soft: #e5f6ef;
@@ -58,9 +56,10 @@
   --del: #fbe9e6;
   --mark: #15171a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-frame: 0 24px 60px rgba(20, 22, 30, 0.12);
+  --shadow-frame: 0 12px 32px rgba(20, 22, 30, 0.08);
   --mono: "Commit Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -78,8 +77,6 @@
     --accent-ink: #8ad3e3;
     --accent-soft: rgba(108, 196, 216, 0.1);
     --accent-line: rgba(108, 196, 216, 0.35);
-    --glow: rgba(108, 196, 216, 0.16);
-    --grid: rgba(255, 255, 255, 0.045);
     --beam: #ffc24a;
     --ok: #45d6a2;
     --ok-soft: rgba(69, 214, 162, 0.12);
@@ -87,7 +84,7 @@
     --del: rgba(220, 80, 80, 0.16);
     --mark: #ececf0;
     --shadow: none;
-    --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.6);
+    --shadow-frame: 0 16px 40px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -127,20 +124,19 @@ ol, ul { padding: 0; list-style: none; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   text-decoration: none;
-  font-weight: 750;
-  font-size: 20px;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 18px;
 }
-.brand svg { width: 30px; height: 30px; flex: none; }
+.brand svg { width: 28px; height: 28px; flex: none; }
 .links { display: flex; gap: 4px; font-size: 14px; font-weight: 500; }
 .links a {
   padding: 6px 10px;
   border-radius: 6px;
   color: var(--muted);
   text-decoration: none;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .links a:hover { color: var(--text); background: var(--surface-2); }
 .top .end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -150,16 +146,16 @@ ol, ul { padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 8px 14px;
+  min-height: 36px;
+  padding: 8px 16px;
   border: 1px solid transparent;
-  border-radius: 6px;
-  font: 600 14px/1 var(--sans);
+  border-radius: 8px;
+  font: 500 14px/1 var(--sans);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
 }
-.btn.lg { min-height: 48px; padding: 12px 22px; font-size: 15px; border-radius: 8px; }
+.btn.lg { min-height: 48px; padding: 12px 20px; font-size: 15px; border-radius: 10px; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn.secondary { background: var(--surface); border-color: var(--border-strong); box-shadow: var(--shadow); }
@@ -168,67 +164,26 @@ ol, ul { padding: 0; list-style: none; }
 .btn.ghost:hover { color: var(--text); background: var(--surface-2); }
 
 /* Hero */
-.hero { position: relative; padding: clamp(56px, 8vw, 96px) 0 clamp(56px, 8vw, 96px); }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
-  pointer-events: none;
-}
-.hero .wrap { position: relative; }
-.intro { max-width: 1000px; margin: 0 auto; text-align: center; }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font: 12px/1.4 var(--mono);
-  color: var(--muted);
-}
-.pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.hero { padding: clamp(56px, 8vw, 96px) 0; }
+.intro { max-width: 1100px; margin: 0 auto; text-align: center; }
 h1 {
-  margin-top: 24px;
-  font-size: clamp(2rem, 4.4vw, 3.1rem);
-  font-weight: 650;
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+  font-weight: 500;
   font-stretch: 105%;
-  line-height: 1.03;
-  letter-spacing: -0.04em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .lede {
   max-width: 40em;
-  margin: 22px auto 0;
-  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  margin: 20px auto 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
 }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-.harnesses {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 10px;
-  margin-top: 28px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.harnesses span {
-  padding: 3px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  font: 12.5px/1.5 var(--mono);
-  color: var(--text);
-}
+.harnesses { margin-top: 24px; font: 13px/1.5 var(--mono); color: var(--muted); }
 
 /* Product frame: one pull request, as Faros leaves it. */
 .frame {
@@ -241,19 +196,11 @@ h1 {
   box-shadow: var(--shadow-frame);
   font-size: 14px;
 }
-.frame::before {
-  content: "";
-  position: absolute;
-  inset: -12% 4% 20%;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  filter: blur(40px);
-}
 .bezel {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   border-radius: 11px 11px 0 0;
   background: var(--surface-2);
@@ -276,44 +223,44 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  padding: 16px 18px;
+  gap: 8px 16px;
+  padding: 16px;
   border-bottom: 1px solid var(--border);
 }
-.pr-title { font-weight: 650; font-size: 16px; letter-spacing: -0.01em; }
+.pr-title { font-weight: 500; font-size: 16px; }
 .pr-title span { color: var(--muted); font-weight: 400; }
 .check {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
   background: var(--ok-soft);
   color: var(--ok);
   font: 12px/1.4 var(--mono);
 }
 .check i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.pr-body { padding: 18px; }
-.diff { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.pr-body { padding: 16px; }
+.diff { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .diff .file {
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
-  font: 12.5px/1.4 var(--mono);
+  font: 12px/1.4 var(--mono);
   color: var(--muted);
 }
-.diff pre { padding: 8px 0; font: 12.5px/1.75 var(--mono); overflow-x: auto; }
-.diff pre span { display: block; padding: 0 14px; min-width: max-content; }
+.diff pre { padding: 8px 0; font: 13px/1.7 var(--mono); overflow-x: auto; }
+.diff pre span { display: block; padding: 0 12px; min-width: max-content; }
 .diff .del { background: var(--del); }
 .diff .add { background: var(--add); }
-.thread { border-top: 1px solid var(--border); background: var(--surface-2); padding: 14px; display: grid; gap: 10px; }
+.thread { border-top: 1px solid var(--border); background: var(--surface-2); padding: 12px; display: grid; gap: 8px; }
 .msg {
-  padding: 12px 14px;
+  padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--surface);
 }
-.who { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-weight: 650; font-size: 13.5px; }
+.who { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-weight: 500; font-size: 13px; }
 .who small { font: 11px/1.4 var(--mono); color: var(--muted); font-weight: 400; }
 .avatar {
   width: 18px; height: 18px; border-radius: 50%;
@@ -323,63 +270,67 @@ h1 {
   font: 10px/1 var(--mono);
   color: var(--muted);
 }
-.avatar.lantern { background: var(--beam); border-color: transparent; box-shadow: 0 0 0 3px color-mix(in srgb, var(--beam) 22%, transparent); }
+.avatar.lantern { background: var(--beam); border-color: transparent; box-shadow: 0 0 0 2px color-mix(in srgb, var(--beam) 22%, transparent); }
 .msg p { line-height: 1.5; }
-.msg code { font: 0.9em var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
+.msg code { font: 0.9em var(--mono); padding: 1px 4px; border-radius: 4px; background: var(--surface-2); }
 .msg a { color: var(--accent-ink); text-underline-offset: 3px; }
 
 /* Sections */
 section { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--border); }
 section.band { background: var(--band); }
 .eyebrow {
-  font: 12px/1.4 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
 }
 h2 {
   max-width: 22ch;
   margin-top: 12px;
   font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.sub { max-width: 38em; margin-top: 14px; color: var(--muted); font-size: 1.05rem; }
+.sub { max-width: 38em; margin-top: 16px; color: var(--muted); font-size: 17px; }
 .head { margin-bottom: clamp(32px, 4vw, 48px); }
 
 .card {
-  padding: 22px;
+  padding: 24px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .card:hover { border-color: var(--border-strong); }
-.card h3 { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; }
-.card p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.card h3 { font-size: 17px; font-weight: 500; }
+.card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.steps .n {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 3px 8px;
-  border: 1px solid var(--accent-line);
-  border-radius: 6px;
-  background: var(--accent-soft);
-  font: 12px/1.4 var(--mono);
-  color: var(--accent-ink);
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: 0 48px;
 }
+.steps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.steps .n { grid-row: 1 / 3; padding-top: 2px; font: 13px/1.5 var(--mono); color: var(--muted); }
+.steps h3 { font-size: 17px; font-weight: 500; }
+.steps p { color: var(--muted); font-size: 15px; }
 
 .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .compare.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 h1 span { display: block; color: var(--muted); }
-.compare .kind { margin: 0 0 10px; font: 12px/1.4 var(--mono); color: var(--muted); }
-.compare h3 { font-size: 1.2rem; letter-spacing: -0.02em; }
-.compare ul { display: grid; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
-.compare li { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; }
+.compare .kind { margin: 0 0 8px; font: 12px/1.4 var(--mono); color: var(--muted); }
+.compare h3 { font-size: 20px; }
+.compare ul { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.compare li { display: flex; gap: 8px; font-size: 15px; line-height: 1.45; }
 .compare li::before { flex: none; width: 1em; font: 14px/1.5 var(--mono); text-align: center; }
 .compare .yes::before { content: "\2713"; color: var(--ok); }
 .compare .no { color: var(--muted); }
@@ -391,19 +342,19 @@ h1 span { display: block; color: var(--muted); }
 .scene { max-width: none; }
 .scene .bezel { border-radius: 11px 11px 0 0; }
 .scene .count { font: 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
-.scene .count b { color: var(--accent-ink); font-weight: 400; }
+.scene .count b { color: var(--text); font-weight: 400; }
 .scene-body { display: grid; grid-template-columns: minmax(0, 450px) minmax(0, 1fr); }
 .scene .pr { border-right: 1px solid var(--border); min-width: 0; }
-.scene .pr > .file { padding: 8px 18px; border-bottom: 1px solid var(--border); font: 12px/1.4 var(--mono); color: var(--muted); }
+.scene .pr > .file { padding: 8px 16px; border-bottom: 1px solid var(--border); font: 12px/1.4 var(--mono); color: var(--muted); }
 .scene .pr-title { font-size: 15px; }
-.scene .pr-body { padding: 14px; }
-.scene .thread { padding: 10px; gap: 8px; }
-.scene .msg { padding: 10px 12px; font-size: 13.5px; }
+.scene .pr-body { padding: 12px; }
+.scene .thread { padding: 8px; gap: 8px; }
+.scene .msg { padding: 8px 12px; font-size: 13px; }
 .check .q, .check .r { display: none; }
-.scene.live .msg { transition: opacity 500ms ease, transform 500ms ease; }
+.scene.live .msg { transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
 .scene.live:not([data-step="5"], [data-step="6"]) .m1,
 .scene.live:not([data-step="6"]) :is(.m2, .m3) { opacity: 0; transform: translateY(8px); }
-.scene.live .thread { transition: background-color 400ms ease, border-color 400ms ease; }
+.scene.live .thread { transition: background-color 300ms var(--ease), border-color 300ms var(--ease); }
 .scene.live:not([data-step="5"], [data-step="6"]) .thread { background: transparent; border-color: transparent; }
 .scene.live[data-step="6"] .m2 { transition-delay: 500ms; }
 .scene.live[data-step="6"] .m3 { transition-delay: 2000ms; }
@@ -414,16 +365,15 @@ h1 span { display: block; color: var(--muted); }
 .scene.live:is([data-step="2"], [data-step="3"], [data-step="4"]) .check i { animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
 
-.flow-pane { display: flex; align-items: center; padding: 10px 14px 10px 0; background: var(--bg); overflow-x: auto; }
+.flow-pane { display: flex; align-items: center; padding: 8px 12px 8px 0; background: var(--bg); overflow-x: auto; }
 .scene svg { display: block; width: 100%; height: auto; }
 .scene .zone { fill: var(--band); stroke: var(--border); }
 .scene .zone.mine { fill: var(--accent-soft); stroke: var(--accent-line); stroke-dasharray: 5 5; }
-.scene svg text { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
-.scene svg .zl { letter-spacing: 0.08em; }
-.scene svg .nt { font-family: var(--sans); font-size: 14px; font-weight: 600; fill: var(--text); }
+.scene svg text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+.scene svg .nt { font-family: var(--sans); font-size: 14px; font-weight: 500; fill: var(--text); }
 .scene svg .ct { font-size: 12px; fill: var(--text); }
-.scene :is(.node, .chip) rect { fill: var(--surface); stroke: var(--border-strong); transition: stroke 300ms ease, fill 300ms ease; }
-.scene .edge { fill: none; stroke: var(--border-strong); stroke-width: 1.5; transition: stroke 300ms ease; }
+.scene :is(.node, .chip) rect { fill: var(--surface); stroke: var(--border-strong); transition: stroke 200ms var(--ease), fill 200ms var(--ease); }
+.scene .edge { fill: none; stroke: var(--border-strong); stroke-width: 1.5; transition: stroke 200ms var(--ease); }
 .scene .pkt { fill: var(--beam); opacity: 0; }
 .scene.live[data-step="1"] .c-app rect,
 .scene.live[data-step="2"] .c-rules rect,
@@ -456,29 +406,29 @@ h1 span { display: block; color: var(--muted); }
 .scene.live[data-step="6"] :is(.p1, .p6) { animation: go 1.5s ease-in-out infinite; }
 .scene.live[data-step="4"] .p4b, .scene.live[data-step="5"] .p5b, .scene.live[data-step="6"] .p1 { animation-delay: 0.75s; }
 
-.cap { min-height: 4.6em; padding: 14px 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14.5px; }
-.cap b { color: var(--text); font-weight: 650; margin-right: 6px; }
+.cap { min-height: 4.6em; padding: 12px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.cap b { color: var(--text); font-weight: 500; margin-right: 8px; }
 .cap:has(b:empty) { display: none; }
 .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--border); border-radius: 0 0 11px 11px; overflow: hidden; }
 .scene:not(.live) .tabs { display: none; }
 .tabs button {
-  padding: 11px 8px;
+  padding: 12px 8px;
   border: 0;
   border-right: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--muted);
   font: 500 13px/1.3 var(--sans);
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 .tabs button:last-child { border-right: 0; }
-.tabs button span { margin-right: 7px; font: 11.5px var(--mono); color: var(--accent-ink); }
+.tabs button span { margin-right: 8px; font: 12px var(--mono); color: var(--muted); }
 .tabs button:hover { color: var(--text); }
-.tabs button.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+.tabs button.on { background: var(--surface); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
 
 /* Slider: the review scene and the digest scene share one frame. */
 .slides { overflow: hidden; }
-.track { display: flex; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.track { display: flex; transition: transform 400ms var(--ease); }
 .track > .scene-body { flex: 0 0 100%; min-width: 0; }
 .scene[data-slide="digest"] .track { transform: translateX(-100%); }
 .scene:not(.live) .track { display: block; transform: none; }
@@ -490,20 +440,20 @@ h1 span { display: block; color: var(--muted); }
   border: 0;
   background: none;
   color: var(--muted);
-  font: 500 12.5px/1.4 var(--sans);
+  font: 500 13px/1.4 var(--sans);
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 .seg button { padding: 4px 12px; border-radius: 6px; white-space: nowrap; }
 .seg button.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent-line); }
-.arrow { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 16px; line-height: 1; }
+.arrow { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 16px; line-height: 1; }
 :is(.seg button, .arrow):hover { color: var(--text); }
 .scene[data-slide="review"] .t-digest, .scene[data-slide="digest"] .t-review { display: none; }
 .tabs.t-digest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .chat > .file span { margin-left: 8px; opacity: 0.7; }
-.chat-body { display: grid; gap: 10px; align-content: start; padding: 14px; }
-.chat .msg ul { display: grid; gap: 6px; margin-top: 8px; }
+.chat-body { display: grid; gap: 8px; align-content: start; padding: 12px; }
+.chat .msg ul { display: grid; gap: 4px; margin-top: 8px; }
 .chat .msg li { line-height: 1.45; }
 .chat .msg li code { margin-right: 4px; }
 .scene.live:not([data-step="10"]) .chat .new { opacity: 0; transform: translateY(8px); }
@@ -530,33 +480,18 @@ h1 span { display: block; color: var(--muted); }
 .scene.live[data-step="7"] .q2 { animation-delay: 0.4s; }
 .scene.live[data-step="7"] .q3 { animation-delay: 0.8s; }
 
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--accent-ink);
-}
-.icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.feature { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 4px 12px; }
+.feature .icon { grid-row: 1 / 3; width: 18px; height: 18px; margin-top: 4px; color: var(--muted); }
+.feature .icon svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.feature h3 { font-size: 17px; font-weight: 500; }
+.feature p { color: var(--muted); font-size: 15px; }
 
 /* Runner: copy on the left, terminal on the right. */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
-.checks { display: grid; gap: 12px; margin-top: 26px; }
-.checks li { display: flex; gap: 10px; color: var(--muted); }
-.checks li::before {
-  content: "";
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  border-radius: 50%;
-  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%232a9db8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 9.3 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 18px no-repeat;
-}
+.checks { display: grid; gap: 12px; margin-top: 24px; }
+.checks li { display: flex; gap: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.checks li::before { content: "\2713"; flex: none; width: 1em; font: 14px/1.6 var(--mono); text-align: center; color: var(--ok); }
 .checks strong { color: var(--text); font-weight: 600; }
 .term {
   border: 1px solid var(--border-strong);
@@ -565,28 +500,30 @@ h1 span { display: block; color: var(--muted); }
   box-shadow: var(--shadow-frame);
   overflow: hidden;
 }
-.term pre { padding: 20px 18px 22px; font: 13.5px/1.7 var(--mono); overflow-x: auto; }
+.term pre { padding: 20px; font: 14px/1.7 var(--mono); overflow-x: auto; }
 .term .dim { color: var(--muted); }
 .term .hl { color: var(--accent-ink); }
-.note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 /* Closing call */
 .close { text-align: center; }
 .close h2 { max-width: 20ch; margin-inline: auto; margin-top: 0; }
 .close .sub { margin-inline: auto; }
 
-footer { border-top: 1px solid var(--border); padding: 48px 0 40px; font-size: 14px; color: var(--muted); }
+footer { border-top: 1px solid var(--border); padding: 48px 0; font-size: 14px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; }
 footer .about { max-width: 26em; }
 footer .about p { margin-top: 12px; }
 footer .cols { display: flex; gap: clamp(40px, 8vw, 96px); }
-footer h3 { margin-bottom: 12px; font: 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+footer h3 { margin-bottom: 12px; font: 13px/1.5 var(--mono); color: var(--text); }
 footer li + li { margin-top: 8px; }
 footer li a { text-decoration: none; }
 footer li a:hover { color: var(--text); }
 
 @media (max-width: 860px) {
-  .steps, .features, .compare, .compare.two, .split { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+  .compare, .compare.two, .split { grid-template-columns: minmax(0, 1fr); }
   .scene-body { grid-template-columns: minmax(0, 1fr); }
   .scene .pr { border-right: 0; border-bottom: 1px solid var(--border); }
   .flow-pane { padding: 10px; }
@@ -596,6 +533,10 @@ footer li a:hover { color: var(--text); }
   .scene .bezel .dots { display: none; }
   .tabs button { border-bottom: 1px solid var(--border); }
   .links { display: none; }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: minmax(0, 1fr); }
+  .scene .count { display: none; }
 }
 @media (max-width: 420px) {
   .top .ghost { display: none; }
@@ -641,14 +582,13 @@ footer li a:hover { color: var(--text); }
   <div class="hero">
     <div class="wrap">
       <div class="intro">
-        <span class="pill"><i aria-hidden="true"></i>The DIY review agent</span>
-        <h1>Your harness, your model, your rules. <span>Faros Agent turns them into a code reviewer.</span></h1>
+        <h1>Your harness, your model, your rules. <span>Faros Agent turns them into a code reviewer</span></h1>
         <p class="lede">Bring the coding harness and model you already use. Faros Agent runs them on every pull request, on a machine you own, and posts the review as GitHub comments.</p>
         <div class="actions">
           <a class="btn lg primary" href="https://app.faros.sh">Get started</a>
           <a class="btn lg secondary" href="https://github.com/faros-dev/faros">Read the source</a>
         </div>
-        <div class="harnesses">Works with <span>Claude Code</span><span>Codex</span><span>OpenCode</span></div>
+        <p class="harnesses">Works with Claude Code, Codex and OpenCode</p>
       </div>
 
       <figure class="frame scene" data-slide="review" data-step="6" aria-label="Two animations: how one pull request gets reviewed, and how the hourly digest is put together">
@@ -697,8 +637,8 @@ footer li a:hover { color: var(--text); }
             <svg viewBox="0 0 680 500" aria-hidden="true">
               <rect class="zone" x="60" y="16" width="600" height="166" rx="14"/>
               <rect class="zone mine" x="60" y="250" width="600" height="234" rx="14"/>
-              <text class="zl" x="80" y="46">FAROS AGENT · app.faros.sh</text>
-              <text class="zl" x="80" y="280">YOUR MACHINE</text>
+              <text class="zl" x="80" y="46">Faros Agent · app.faros.sh</text>
+              <text class="zl" x="80" y="280">Your machine</text>
 
               <path class="edge e1" d="M0 72 L80 72"/>
               <path class="edge e5" d="M80 90 L0 90"/>
@@ -752,8 +692,8 @@ footer li a:hover { color: var(--text); }
               <svg viewBox="0 0 680 500" aria-hidden="true">
                 <rect class="zone" x="60" y="16" width="600" height="200" rx="14"/>
                 <rect class="zone" x="60" y="280" width="600" height="204" rx="14"/>
-                <text class="zl" x="80" y="46">FAROS AGENT · app.faros.sh</text>
-                <text class="zl" x="80" y="310">GITHUB</text>
+                <text class="zl" x="80" y="46">Faros Agent · app.faros.sh</text>
+                <text class="zl" x="80" y="310">GitHub</text>
 
                 <path class="edge de-out" d="M80 158 L0 158"/>
                 <path class="edge de-clock" d="M205 98 L205 130"/>
@@ -804,7 +744,7 @@ footer li a:hover { color: var(--text); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Do it yourself</p>
-        <h2>You bring the parts. Faros Agent wires them to GitHub.</h2>
+        <h2>You bring the parts. Faros Agent wires them to GitHub</h2>
         <p class="sub">You pick what does the reviewing and where it runs. The agent takes care of pull request events, comments and notifications.</p>
       </div>
       <div class="compare two">
@@ -841,12 +781,12 @@ footer li a:hover { color: var(--text); }
       </div>
 
       <ol class="steps">
-        <li class="card"><span class="n">01</span><h3>A pull request opens</h3><p>GitHub sends the event to Faros through the GitHub App you installed on the repository.</p></li>
-        <li class="card"><span class="n">02</span><h3>Your rules decide</h3><p>Faros Agent looks up the rules, prompts and skills for that organization and repository, and decides whether and how to review.</p></li>
-        <li class="card"><span class="n">03</span><h3>Your runner takes the job</h3><p>The runner is a laptop, a server, or a pod in your cluster. It keeps an outbound connection to Faros and takes the job over it, so nothing connects in.</p></li>
-        <li class="card"><span class="n">04</span><h3>Your harness reviews a checkout</h3><p>The runner checks out the branch and starts Claude Code, Codex or OpenCode on it with your model. It may build the project and run its tests to check a finding.</p></li>
-        <li class="card"><span class="n">05</span><h3>Findings go back to the pull request</h3><p>The checkout stays on your machine. Faros Agent posts the findings inline on the diff, with a summary and a check run.</p></li>
-        <li class="card"><span class="n">06</span><h3>You carry on in GitHub</h3><p>Reply and mention the agent to ask a question or request a fix, and the same loop runs again. The hourly digest tells you what still needs you.</p></li>
+        <li><span class="n">01</span><h3>A pull request opens</h3><p>GitHub sends the event to Faros through the GitHub App you installed on the repository.</p></li>
+        <li><span class="n">02</span><h3>Your rules decide</h3><p>Faros Agent looks up the rules, prompts and skills for that organization and repository, and decides whether and how to review.</p></li>
+        <li><span class="n">03</span><h3>Your runner takes the job</h3><p>The runner is a laptop, a server, or a pod in your cluster. It keeps an outbound connection to Faros and takes the job over it, so nothing connects in.</p></li>
+        <li><span class="n">04</span><h3>Your harness reviews a checkout</h3><p>The runner checks out the branch and starts Claude Code, Codex or OpenCode on it with your model. It may build the project and run its tests to check a finding.</p></li>
+        <li><span class="n">05</span><h3>Findings go back to the pull request</h3><p>The checkout stays on your machine. Faros Agent posts the findings inline on the diff, with a summary and a check run.</p></li>
+        <li><span class="n">06</span><h3>You carry on in GitHub</h3><p>Reply and mention the agent to ask a question or request a fix, and the same loop runs again. The hourly digest tells you what still needs you.</p></li>
       </ol>
     </div>
   </section>
@@ -855,7 +795,7 @@ footer li a:hover { color: var(--text); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Why Faros Agent</p>
-        <h2>A review as good as your harness, inside the pull request.</h2>
+        <h2>A review as good as your harness, inside the pull request</h2>
         <p class="sub">The useful findings come from a harness that can read and run the code. Faros Agent runs that same harness, and you handle the results in GitHub like any other review.</p>
       </div>
       <div class="compare">
@@ -900,27 +840,27 @@ footer li a:hover { color: var(--text); }
         <h2>What Faros Agent does</h2>
       </div>
       <div class="features">
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-3.5 3v-3h-2.5z"/><path d="M7 8h6M7 10.5h4"/></svg></div>
           <h3>Reviews</h3><p>Findings inline on the diff, a summary and a check run.</p>
         </div>
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h7a5 5 0 0 1 5 5v1"/></svg></div>
           <h3>Follow-ups</h3><p>Mention the reviewer in a reply to a comment and it answers.</p>
         </div>
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="5.5" cy="15" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M5.5 7v6M14.5 13V9a3 3 0 0 0-3-3H9.5"/><path d="m11 4-2 2 2 2"/></svg></div>
           <h3>Pull requests</h3><p>Ask for a fix and it opens one. Commits go through GitHub's API and do not pass through the runner.</p>
         </div>
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3h4M8.8 3v5L4.5 15.5A1 1 0 0 0 5.4 17h9.2a1 1 0 0 0 .9-1.5L11.2 8V3"/><path d="M6.8 12h6.4"/></svg></div>
           <h3>Deep dive</h3><p>A runner may build the project and run its tests to check a finding.</p>
         </div>
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/></svg></div>
           <h3>Digests</h3><p>An hourly digest of what needs you, in Slack, Mattermost or Discord.</p>
         </div>
-        <div class="card">
+        <div class="feature">
           <div class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h6M13.5 6h3M3.5 14h3M10.5 14h6"/><circle cx="11.5" cy="6" r="2"/><circle cx="8.5" cy="14" r="2"/></svg></div>
           <h3>Your rules</h3><p>Rules, prompts and skills per organization and repository.</p>
         </div>
@@ -934,10 +874,10 @@ footer li a:hover { color: var(--text); }
         <p class="eyebrow">Runners</p>
         <h2>One command starts a runner</h2>
         <ul class="checks">
-          <li><span>The checkout and your model keys never leave the runner.</span></li>
-          <li><span>Runners dial out to Faros, so you do not open an inbound port.</span></li>
-          <li><span>The runner installs as a service of your own user and does not need root.</span></li>
-          <li><span>It can run on a laptop, a server, or a pod in your cluster.</span></li>
+          <li><span>The checkout and your model keys never leave the runner</span></li>
+          <li><span>Runners dial out to Faros, so you do not open an inbound port</span></li>
+          <li><span>The runner installs as a service of your own user and does not need root</span></li>
+          <li><span>It can run on a laptop, a server, or a pod in your cluster</span></li>
         </ul>
       </div>
       <div>
@@ -951,7 +891,7 @@ footer li a:hover { color: var(--text); }
     <span class="hl">--server</span> https://app.faros.sh \
     <span class="hl">--token</span> rgr_…</pre>
         </div>
-        <p class="note">The app gives you this command with your token filled in.</p>
+        <p class="note">The app gives you this command with your token filled in</p>
       </div>
     </div>
   </section>
@@ -980,7 +920,7 @@ footer li a:hover { color: var(--text); }
         </svg>
         faros
       </a>
-      <p>Faros Agent is the DIY review agent: your harness, your model, your rules.</p>
+      <p>Faros Agent is the DIY review agent: your harness, your model, your rules</p>
     </div>
     <div class="cols">
       <nav aria-label="Product">
