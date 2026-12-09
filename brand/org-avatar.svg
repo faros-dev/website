@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="28%" r="70%">
+      <stop offset="0" stop-color="#16303a"/>
+      <stop offset="1" stop-color="#08090b"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffc24a" stop-opacity=".7"/>
+      <stop offset=".9" stop-color="#ffc24a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g transform="translate(40 50) scale(17)">
+    <polygon points="14.4,5.9 27.1,0.6 27.1,13.4 14.4,8.1" fill="url(#beam)"/>
+    <path d="M8.8 4.3 12 1.3l3.2 3z" fill="#ececf0"/>
+    <rect x="9.6" y="4.6" width="4.8" height="4.8" rx="1" fill="#ffc24a"/>
+    <rect x="8.2" y="9.6" width="7.6" height="1.5" rx=".4" fill="#ececf0"/>
+    <path d="M9.7 11.6h4.6l1.5 10.9H8.2z" fill="#ececf0"/>
+  </g>
+</svg>

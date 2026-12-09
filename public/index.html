@@ -387,6 +387,149 @@ h1 span { display: block; color: var(--muted); }
 .compare .ours { border-color: var(--accent-line); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); }
 .compare .ours .kind { color: var(--accent-ink); }
 
+/* One animated scene: the pull request on the left, Faros and your machine on the right. */
+.scene { max-width: none; }
+.scene .bezel { border-radius: 11px 11px 0 0; }
+.scene .count { font: 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+.scene .count b { color: var(--accent-ink); font-weight: 400; }
+.scene-body { display: grid; grid-template-columns: minmax(0, 450px) minmax(0, 1fr); }
+.scene .pr { border-right: 1px solid var(--border); min-width: 0; }
+.scene .pr > .file { padding: 8px 18px; border-bottom: 1px solid var(--border); font: 12px/1.4 var(--mono); color: var(--muted); }
+.scene .pr-title { font-size: 15px; }
+.scene .pr-body { padding: 14px; }
+.scene .thread { padding: 10px; gap: 8px; }
+.scene .msg { padding: 10px 12px; font-size: 13.5px; }
+.check .q, .check .r { display: none; }
+.scene.live .msg { transition: opacity 500ms ease, transform 500ms ease; }
+.scene.live:not([data-step="5"], [data-step="6"]) .m1,
+.scene.live:not([data-step="6"]) :is(.m2, .m3) { opacity: 0; transform: translateY(8px); }
+.scene.live .thread { transition: background-color 400ms ease, border-color 400ms ease; }
+.scene.live:not([data-step="5"], [data-step="6"]) .thread { background: transparent; border-color: transparent; }
+.scene.live[data-step="6"] .m2 { transition-delay: 500ms; }
+.scene.live[data-step="6"] .m3 { transition-delay: 2000ms; }
+.scene.live:not([data-step="5"], [data-step="6"]) .check { background: var(--surface-2); color: var(--muted); }
+.scene.live:not([data-step="5"], [data-step="6"]) .check .d { display: none; }
+.scene.live[data-step="1"] .check .q { display: inline; }
+.scene.live:is([data-step="2"], [data-step="3"], [data-step="4"]) .check .r { display: inline; }
+.scene.live:is([data-step="2"], [data-step="3"], [data-step="4"]) .check i { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+.flow-pane { display: flex; align-items: center; padding: 10px 14px 10px 0; background: var(--bg); overflow-x: auto; }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene .zone { fill: var(--band); stroke: var(--border); }
+.scene .zone.mine { fill: var(--accent-soft); stroke: var(--accent-line); stroke-dasharray: 5 5; }
+.scene svg text { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+.scene svg .zl { letter-spacing: 0.08em; }
+.scene svg .nt { font-family: var(--sans); font-size: 14px; font-weight: 600; fill: var(--text); }
+.scene svg .ct { font-size: 12px; fill: var(--text); }
+.scene :is(.node, .chip) rect { fill: var(--surface); stroke: var(--border-strong); transition: stroke 300ms ease, fill 300ms ease; }
+.scene .edge { fill: none; stroke: var(--border-strong); stroke-width: 1.5; transition: stroke 300ms ease; }
+.scene .pkt { fill: var(--beam); opacity: 0; }
+.scene.live[data-step="1"] .c-app rect,
+.scene.live[data-step="2"] .c-rules rect,
+.scene.live[data-step="3"] :is(.c-job, .n-runner) rect,
+.scene.live[data-step="4"] :is(.n-runner, .n-harness, .n-work) rect,
+.scene.live[data-step="5"] :is(.n-runner, .c-job, .c-app) rect,
+.scene.live[data-step="6"] :is(.c-app, .n-digest) rect { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.scene.live[data-step="1"] .e1, .scene.live[data-step="3"] .e3, .scene.live[data-step="4"] .e4,
+.scene.live[data-step="5"] :is(.e3, .e5), .scene.live[data-step="6"] :is(.e1, .e6) {
+  stroke: var(--accent);
+  stroke-dasharray: 4 6;
+  animation: dash 0.7s linear infinite;
+}
+.scene.live[data-step="1"] .l1, .scene.live[data-step="3"] .l3, .scene.live[data-step="5"] .l5, .scene.live[data-step="6"] .l1 { fill: var(--accent-ink); }
+@keyframes dash { to { stroke-dashoffset: -10; } }
+@keyframes go {
+  0% { offset-distance: 0%; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.p1 { offset-path: path("M0 72 L80 72"); }
+.p3 { offset-path: path("M555 98 C 555 200, 205 190, 205 294"); }
+.p4a { offset-path: path("M330 322 L390 322"); }
+.p4b { offset-path: path("M515 350 L515 390"); }
+.p5a { offset-path: path("M205 294 C 205 190, 555 200, 555 98"); }
+.p5b { offset-path: path("M80 90 L0 90"); }
+.p6 { offset-path: path("M165 98 L165 116"); }
+.scene.live[data-step="1"] .p1, .scene.live[data-step="3"] .p3,
+.scene.live[data-step="4"] :is(.p4a, .p4b), .scene.live[data-step="5"] :is(.p5a, .p5b),
+.scene.live[data-step="6"] :is(.p1, .p6) { animation: go 1.5s ease-in-out infinite; }
+.scene.live[data-step="4"] .p4b, .scene.live[data-step="5"] .p5b, .scene.live[data-step="6"] .p1 { animation-delay: 0.75s; }
+
+.cap { min-height: 4.6em; padding: 14px 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14.5px; }
+.cap b { color: var(--text); font-weight: 650; margin-right: 6px; }
+.cap:has(b:empty) { display: none; }
+.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--border); border-radius: 0 0 11px 11px; overflow: hidden; }
+.scene:not(.live) .tabs { display: none; }
+.tabs button {
+  padding: 11px 8px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 500 13px/1.3 var(--sans);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.tabs button:last-child { border-right: 0; }
+.tabs button span { margin-right: 7px; font: 11.5px var(--mono); color: var(--accent-ink); }
+.tabs button:hover { color: var(--text); }
+.tabs button.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+
+/* Slider: the review scene and the digest scene share one frame. */
+.slides { overflow: hidden; }
+.track { display: flex; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.track > .scene-body { flex: 0 0 100%; min-width: 0; }
+.scene[data-slide="digest"] .track { transform: translateX(-100%); }
+.scene:not(.live) .track { display: block; transform: none; }
+.scene:not(.live) .s-digest { border-top: 1px solid var(--border); }
+.scene:not(.live) :is(.arrow, .count) { display: none; }
+.switch { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.seg { display: flex; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.seg button, .arrow {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 12.5px/1.4 var(--sans);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.seg button { padding: 4px 12px; border-radius: 6px; white-space: nowrap; }
+.seg button.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.arrow { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 16px; line-height: 1; }
+:is(.seg button, .arrow):hover { color: var(--text); }
+.scene[data-slide="review"] .t-digest, .scene[data-slide="digest"] .t-review { display: none; }
+.tabs.t-digest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.chat > .file span { margin-left: 8px; opacity: 0.7; }
+.chat-body { display: grid; gap: 10px; align-content: start; padding: 14px; }
+.chat .msg ul { display: grid; gap: 6px; margin-top: 8px; }
+.chat .msg li { line-height: 1.45; }
+.chat .msg li code { margin-right: 4px; }
+.scene.live:not([data-step="10"]) .chat .new { opacity: 0; transform: translateY(8px); }
+.scene.live[data-step="10"] .chat .new { transition-delay: 900ms; }
+.scene.live[data-step="7"] :is(.d-pr, .d-app) rect,
+.scene.live[data-step="8"] .d-clock rect,
+.scene.live[data-step="9"] :is(.d-state, .d-dg) rect,
+.scene.live[data-step="10"] .d-dg rect { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.scene.live[data-step="7"] .de-pr, .scene.live[data-step="8"] .de-clock,
+.scene.live[data-step="9"] .de-state, .scene.live[data-step="10"] .de-out {
+  stroke: var(--accent);
+  stroke-dasharray: 4 6;
+  animation: dash 0.7s linear infinite;
+}
+.scene.live[data-step="10"] .dl-out { fill: var(--accent-ink); }
+.q1 { offset-path: path("M220 330 C 220 250, 515 250, 515 176"); }
+.q2 { offset-path: path("M410 330 C 410 250, 515 250, 515 176"); }
+.q3 { offset-path: path("M600 330 C 600 250, 515 250, 515 176"); }
+.q4 { offset-path: path("M205 98 L205 130"); }
+.q5 { offset-path: path("M390 158 L330 158"); }
+.q6 { offset-path: path("M80 158 L0 158"); }
+.scene.live[data-step="7"] :is(.q1, .q2, .q3), .scene.live[data-step="8"] .q4,
+.scene.live[data-step="9"] .q5, .scene.live[data-step="10"] .q6 { animation: go 1.5s ease-in-out infinite; }
+.scene.live[data-step="7"] .q2 { animation-delay: 0.4s; }
+.scene.live[data-step="7"] .q3 { animation-delay: 0.8s; }
+
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .icon {
   display: grid;
@@ -444,6 +587,14 @@ footer li a:hover { color: var(--text); }
 
 @media (max-width: 860px) {
   .steps, .features, .compare, .compare.two, .split { grid-template-columns: minmax(0, 1fr); }
+  .scene-body { grid-template-columns: minmax(0, 1fr); }
+  .scene .pr { border-right: 0; border-bottom: 1px solid var(--border); }
+  .flow-pane { padding: 10px; }
+  .scene svg { min-width: 560px; }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tabs.t-digest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scene .bezel .dots { display: none; }
+  .tabs button { border-bottom: 1px solid var(--border); }
   .links { display: none; }
 }
 @media (max-width: 420px) {
@@ -452,6 +603,8 @@ footer li a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .scene .edge, .scene .check i { animation: none !important; }
+  .scene .pkt { animation: none !important; opacity: 0 !important; }
 }
 </style>
 </head>
@@ -470,8 +623,8 @@ footer li a:hover { color: var(--text); }
     </a>
     <nav class="links" aria-label="Site">
       <a href="#diy">DIY</a>
-      <a href="#why">Why</a>
       <a href="#how">How it works</a>
+      <a href="#why">Why</a>
       <a href="#features">Features</a>
       <a href="#runner">Runners</a>
       <a href="https://github.com/faros-dev/faros#readme">Docs</a>
@@ -498,35 +651,150 @@ footer li a:hover { color: var(--text); }
         <div class="harnesses">Works with <span>Claude Code</span><span>Codex</span><span>OpenCode</span></div>
       </div>
 
-      <figure class="frame" aria-label="Example of a pull request reviewed by Faros Agent">
-        <div class="bezel" aria-hidden="true">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="url">github.com/acme/ledger/pull/482</div>
-          <div class="dots"><i></i><i></i><i></i></div>
+      <figure class="frame scene" data-slide="review" data-step="6" aria-label="Two animations: how one pull request gets reviewed, and how the hourly digest is put together">
+        <div class="bezel">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="switch">
+            <button type="button" class="arrow" data-go="prev" aria-label="Previous graphic">&#8249;</button>
+            <div class="seg">
+              <button type="button" data-slide="review">Pull request review</button>
+              <button type="button" data-slide="digest">Hourly digest</button>
+            </div>
+            <button type="button" class="arrow" data-go="next" aria-label="Next graphic">&#8250;</button>
+          </div>
+          <div class="count" aria-hidden="true">step <b>6 / 6</b></div>
         </div>
-        <div class="pr-head">
-          <div class="pr-title">Renew leases through the injected clock <span>#482</span></div>
-          <span class="check"><i aria-hidden="true"></i>faros / review · 1 finding</span>
-        </div>
-        <div class="pr-body">
-          <div class="diff">
-            <div class="file">pkg/runner/lease.go</div>
+        <div class="slides"><div class="track">
+        <div class="scene-body s-review">
+          <div class="pr">
+            <div class="file">github.com/acme/ledger/pull/482</div>
+            <div class="pr-head">
+              <div class="pr-title">Renew leases through the injected clock <span>#482</span></div>
+              <span class="check"><i aria-hidden="true"></i>faros / review · <span class="q">queued</span><span class="r">reviewing</span><span class="d">1 finding</span></span>
+            </div>
+            <div class="pr-body">
+              <div class="diff">
+                <div class="file">pkg/runner/lease.go</div>
 <pre><span>  func (l *Lease) Renew(ctx context.Context) error {</span><span class="del">-     l.expires = time.Now().Add(l.ttl)</span><span class="add">+     l.expires = l.clock.Now().Add(l.ttl)</span><span>      return l.store.Save(ctx, l)</span><span>  }</span></pre>
-            <div class="thread">
-              <div class="msg">
-                <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>review</small></div>
-                <p><code>expires</code> moves before <code>Save</code> runs, so a failed renew leaves the lease looking live in memory. Set it only after <code>Save</code> returns nil.</p>
-              </div>
-              <div class="msg">
-                <div class="who"><span class="avatar" aria-hidden="true">m</span>maria</div>
-                <p>@faros good catch, can you fix it?</p>
-              </div>
-              <div class="msg">
-                <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>pull request</small></div>
-                <p>Opened <a href="#features">#483</a>, which sets <code>expires</code> after <code>Save</code> succeeds.</p>
+                <div class="thread">
+                  <div class="msg m1">
+                    <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>review</small></div>
+                    <p><code>expires</code> moves before <code>Save</code> runs, so a failed renew leaves the lease looking live in memory. Set it only after <code>Save</code> returns nil.</p>
+                  </div>
+                  <div class="msg m2">
+                    <div class="who"><span class="avatar" aria-hidden="true">m</span>maria</div>
+                    <p>@faros good catch, can you fix it?</p>
+                  </div>
+                  <div class="msg m3">
+                    <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>pull request</small></div>
+                    <p>Opened <a href="#features">#483</a>, which sets <code>expires</code> after <code>Save</code> succeeds.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <div class="flow-pane">
+            <svg viewBox="0 0 680 500" aria-hidden="true">
+              <rect class="zone" x="60" y="16" width="600" height="166" rx="14"/>
+              <rect class="zone mine" x="60" y="250" width="600" height="234" rx="14"/>
+              <text class="zl" x="80" y="46">FAROS AGENT · app.faros.sh</text>
+              <text class="zl" x="80" y="280">YOUR MACHINE</text>
+
+              <path class="edge e1" d="M0 72 L80 72"/>
+              <path class="edge e5" d="M80 90 L0 90"/>
+              <path class="edge e6" d="M165 98 L165 116"/>
+              <path class="edge e3" d="M555 98 C 555 200, 205 190, 205 294"/>
+              <path class="edge e4" d="M330 322 L390 322"/>
+              <path class="edge e4" d="M515 350 L515 390"/>
+              <text class="el l1" x="4" y="62">webhook</text>
+              <text class="el l5" x="3" y="108">comments</text>
+              <text class="el l3" x="372" y="228">the runner dials out, nothing connects in</text>
+
+              <g class="chip c-app"><rect x="80" y="62" width="170" height="36" rx="7"/><text class="ct" x="94" y="84">GitHub App</text></g>
+              <g class="chip c-rules"><rect x="262" y="62" width="196" height="36" rx="7"/><text class="ct" x="276" y="84">rules · prompts · skills</text></g>
+              <g class="chip c-job"><rect x="470" y="62" width="170" height="36" rx="7"/><text class="ct" x="484" y="84">review job</text></g>
+              <g class="node n-digest"><rect x="80" y="116" width="250" height="50" rx="10"/><text class="nt" x="94" y="137">Hourly digest</text><text class="ns" x="94" y="154">Slack · Mattermost · Discord</text></g>
+
+              <g class="node n-runner"><rect x="80" y="294" width="250" height="56" rx="10"/><text class="nt" x="96" y="318">Runner</text><text class="ns" x="96" y="336">a service of your own user</text></g>
+              <g class="node n-harness"><rect x="390" y="294" width="250" height="56" rx="10"/><text class="nt" x="406" y="318">Your harness</text><text class="ns" x="406" y="336">Claude Code · Codex · OpenCode</text></g>
+              <g class="node n-work"><rect x="390" y="390" width="120" height="56" rx="10"/><text class="nt" x="406" y="414">Checkout</text><text class="ns" x="406" y="432">the branch</text></g>
+              <g class="node n-work"><rect x="520" y="390" width="120" height="56" rx="10"/><text class="nt" x="536" y="414">Model</text><text class="ns" x="536" y="432">your keys</text></g>
+              <text class="el" x="80" y="414">The checkout and your keys</text>
+              <text class="el" x="80" y="432">stay on this machine.</text>
+
+              <circle class="pkt p1" r="5"/><circle class="pkt p3" r="5"/>
+              <circle class="pkt p4a" r="5"/><circle class="pkt p4b" r="5"/>
+              <circle class="pkt p5a" r="5"/><circle class="pkt p5b" r="5"/>
+              <circle class="pkt p6" r="5"/>
+            </svg>
+          </div>
+        </div>
+          <div class="scene-body s-digest">
+            <div class="pr chat">
+              <div class="file">Slack · #code-review <span>or Mattermost, Discord</span></div>
+              <div class="chat-body">
+                <div class="msg old">
+                  <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>09:00</small></div>
+                  <p>Hourly digest: nothing needs you.</p>
+                </div>
+                <div class="msg new">
+                  <div class="who"><span class="avatar lantern" aria-hidden="true"></span>faros <small>10:00</small></div>
+                  <p>Hourly digest: 3 pull requests need you.</p>
+                  <ul>
+                    <li><code>ledger #482</code> 1 finding, fix proposed in #483</li>
+                    <li><code>ledger #483</code> opened by faros, needs your review</li>
+                    <li><code>api #97</code> 2 new findings</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="flow-pane">
+              <svg viewBox="0 0 680 500" aria-hidden="true">
+                <rect class="zone" x="60" y="16" width="600" height="200" rx="14"/>
+                <rect class="zone" x="60" y="280" width="600" height="204" rx="14"/>
+                <text class="zl" x="80" y="46">FAROS AGENT · app.faros.sh</text>
+                <text class="zl" x="80" y="310">GITHUB</text>
+
+                <path class="edge de-out" d="M80 158 L0 158"/>
+                <path class="edge de-clock" d="M205 98 L205 130"/>
+                <path class="edge de-state" d="M390 158 L330 158"/>
+                <path class="edge" d="M515 98 L515 140"/>
+                <path class="edge de-pr" d="M220 330 C 220 250, 515 250, 515 176"/>
+                <path class="edge de-pr" d="M410 330 C 410 250, 515 250, 515 176"/>
+                <path class="edge de-pr" d="M600 330 C 600 250, 515 250, 515 176"/>
+                <text class="el dl-out" x="10" y="148">digest</text>
+
+                <g class="chip d-clock"><rect x="80" y="62" width="250" height="36" rx="7"/><text class="ct" x="94" y="84">schedule · every hour</text></g>
+                <g class="chip d-app"><rect x="390" y="62" width="250" height="36" rx="7"/><text class="ct" x="404" y="84">GitHub App</text></g>
+                <g class="node d-dg"><rect x="80" y="130" width="250" height="56" rx="10"/><text class="nt" x="96" y="154">Hourly digest</text><text class="ns" x="96" y="172">what needs you</text></g>
+                <g class="chip d-state"><rect x="390" y="140" width="250" height="36" rx="7"/><text class="ct" x="404" y="162">reviews · findings · replies</text></g>
+
+                <g class="node d-pr"><rect x="80" y="330" width="180" height="56" rx="10"/><text class="nt" x="96" y="354">ledger #482</text><text class="ns" x="96" y="372">1 finding</text></g>
+                <g class="node d-pr"><rect x="270" y="330" width="180" height="56" rx="10"/><text class="nt" x="286" y="354">ledger #483</text><text class="ns" x="286" y="372">fix, opened by faros</text></g>
+                <g class="node d-pr"><rect x="460" y="330" width="180" height="56" rx="10"/><text class="nt" x="476" y="354">api #97</text><text class="ns" x="476" y="372">2 findings</text></g>
+                <text class="el" x="80" y="424">The pull requests Faros Agent has reviewed</text>
+                <text class="el" x="80" y="442">across your repositories.</text>
+
+                <circle class="pkt q1" r="5"/><circle class="pkt q2" r="5"/><circle class="pkt q3" r="5"/>
+                <circle class="pkt q4" r="5"/><circle class="pkt q5" r="5"/><circle class="pkt q6" r="5"/>
+              </svg>
+            </div>
+          </div>
+        </div></div>
+        <p class="cap"><b></b> <span></span></p>
+        <div class="tabs t-review">
+          <button type="button" data-s="1"><span>01</span>PR opens</button>
+          <button type="button" data-s="2"><span>02</span>Rules decide</button>
+          <button type="button" data-s="3"><span>03</span>Runner takes it</button>
+          <button type="button" data-s="4"><span>04</span>Harness reviews</button>
+          <button type="button" data-s="5"><span>05</span>Findings posted</button>
+          <button type="button" data-s="6"><span>06</span>You reply</button>
+        </div>
+        <div class="tabs t-digest">
+          <button type="button" data-s="7" data-t="Reviews add up" data-d="Faros Agent already knows every pull request it reviewed across your repositories: the findings, the replies, and the fixes it opened."><span>01</span>Reviews add up</button>
+          <button type="button" data-s="8" data-t="The hour comes round" data-d="The digest runs on a schedule, once an hour, so nobody has to ask for it."><span>02</span>The hour comes round</button>
+          <button type="button" data-s="9" data-t="Faros Agent picks what needs you" data-d="It goes through the open pull requests and keeps the ones waiting on a person."><span>03</span>Picks what needs you</button>
+          <button type="button" data-s="10" data-t="The digest lands in your chat" data-d="One message in Slack, Mattermost or Discord, with a line per pull request. If nothing needs you, it says so."><span>04</span>Digest lands in chat</button>
         </div>
       </figure>
     </div>
@@ -564,7 +832,26 @@ footer li a:hover { color: var(--text); }
     </div>
   </section>
 
-  <section id="why">
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">How it works</p>
+        <h2>What happens on a pull request, step by step</h2>
+        <p class="sub">Three places are involved: your repository on GitHub, the Faros service, and a machine you own. These are the six steps the animation at the top of the page plays through.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="card"><span class="n">01</span><h3>A pull request opens</h3><p>GitHub sends the event to Faros through the GitHub App you installed on the repository.</p></li>
+        <li class="card"><span class="n">02</span><h3>Your rules decide</h3><p>Faros Agent looks up the rules, prompts and skills for that organization and repository, and decides whether and how to review.</p></li>
+        <li class="card"><span class="n">03</span><h3>Your runner takes the job</h3><p>The runner is a laptop, a server, or a pod in your cluster. It keeps an outbound connection to Faros and takes the job over it, so nothing connects in.</p></li>
+        <li class="card"><span class="n">04</span><h3>Your harness reviews a checkout</h3><p>The runner checks out the branch and starts Claude Code, Codex or OpenCode on it with your model. It may build the project and run its tests to check a finding.</p></li>
+        <li class="card"><span class="n">05</span><h3>Findings go back to the pull request</h3><p>The checkout stays on your machine. Faros Agent posts the findings inline on the diff, with a summary and a check run.</p></li>
+        <li class="card"><span class="n">06</span><h3>You carry on in GitHub</h3><p>Reply and mention the agent to ask a question or request a fix, and the same loop runs again. The hourly digest tells you what still needs you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why" class="band">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Why Faros Agent</p>
@@ -603,20 +890,6 @@ footer li a:hover { color: var(--text); }
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="how" class="band">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">How it works</p>
-        <h2>What happens when a pull request opens</h2>
-      </div>
-      <ol class="steps">
-        <li class="card"><span class="n">01</span><h3>A pull request opens</h3><p>GitHub tells Faros, and your rules decide whether and how it gets reviewed.</p></li>
-        <li class="card"><span class="n">02</span><h3>A runner you own picks it up</h3><p>A laptop, a server, or a pod in your cluster. Runners dial out to Faros, so they need no inbound port.</p></li>
-        <li class="card"><span class="n">03</span><h3>Your harness reviews it</h3><p>It checks out the branch and runs on your model. Faros Agent posts the findings inline on the diff.</p></li>
-      </ol>
     </div>
   </section>
 
@@ -731,6 +1004,73 @@ footer li a:hover { color: var(--text); }
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var scene = document.querySelector(".scene");
+  if (!scene) return;
+  var tabs = scene.querySelectorAll(".tabs button");
+  var segs = scene.querySelectorAll(".seg button");
+  var bodies = { review: scene.querySelector(".s-review"), digest: scene.querySelector(".s-digest") };
+  var count = scene.querySelector(".count b");
+  var cap = scene.querySelector(".cap");
+  var how = [].map.call(document.querySelectorAll("#how .steps li"), function (li) {
+    return [li.querySelector("h3").textContent, li.querySelector("p").textContent];
+  });
+  // Steps 1 to 6 are the review, 7 to 10 the digest.
+  var range = { review: [1, 6], digest: [7, 10] };
+  var hold = [2400, 2000, 2600, 3000, 3200, 5200, 3800, 2800, 3200, 6500];
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var step = 1, timer = null, visible = false;
+  function show(n) {
+    step = n;
+    var slide = n <= 6 ? "review" : "digest";
+    var r = range[slide];
+    scene.dataset.step = n;
+    scene.dataset.slide = slide;
+    count.textContent = (n - r[0] + 1) + " / " + (r[1] - r[0] + 1);
+    for (var k in bodies) bodies[k].inert = k !== slide;
+    segs.forEach(function (b) {
+      var on = b.dataset.slide === slide;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    tabs.forEach(function (t) {
+      var on = +t.dataset.s === n;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-pressed", on);
+      if (on) {
+        var text = t.dataset.t ? [t.dataset.t, t.dataset.d] : how[n - 1];
+        if (text) {
+          cap.firstElementChild.textContent = text[0] + ".";
+          cap.lastElementChild.textContent = text[1];
+        }
+      }
+    });
+  }
+  function play() {
+    clearTimeout(timer);
+    if (still || !visible) return;
+    timer = setTimeout(function () { show(step % 10 + 1); play(); }, hold[step - 1]);
+  }
+  function open(slide) { show(range[slide][still ? 1 : 0]); play(); }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { show(+t.dataset.s); play(); });
+  });
+  segs.forEach(function (b) {
+    b.addEventListener("click", function () { open(b.dataset.slide); });
+  });
+  scene.querySelectorAll(".arrow").forEach(function (b) {
+    b.addEventListener("click", function () { open(scene.dataset.slide === "review" ? "digest" : "review"); });
+  });
+  scene.classList.add("live");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; play(); }, { threshold: 0.2 }).observe(scene);
+  } else { visible = true; }
+  show(still ? 6 : 1);
+  play();
+})();
+</script>
 
 </body>
 </html>
