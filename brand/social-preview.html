@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("../public/assets/fonts/archivo.woff2") format("woff2-variations"); }
+@font-face { font-family: "Commit Mono"; src: url("../public/assets/fonts/commit-mono.woff2") format("woff2"); }
+html, body { margin: 0; }
+body {
+  width: 1280px; height: 640px; overflow: hidden; position: relative;
+  background: #08090b; color: #ececf0; font-family: "Archivo", sans-serif;
+  display: flex; flex-direction: column; justify-content: center; padding: 0 96px; box-sizing: border-box;
+}
+body::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 80% 0%, #000 20%, transparent 100%);
+}
+body::after {
+  content: ""; position: absolute; right: -120px; top: -160px; width: 700px; height: 700px;
+  background: radial-gradient(closest-side, rgba(108,196,216,.2), transparent);
+}
+.brand, h1, .pill { position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 44px; letter-spacing: -0.02em; }
+.brand svg { width: 64px; height: 64px; }
+.pill { align-self: flex-start; margin-top: 56px; padding: 8px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: #101216; font: 20px "Commit Mono", monospace; color: #9a9fa9; }
+h1 { margin: 26px 0 0; font-size: 54px; font-weight: 650; font-stretch: 105%; line-height: 1.06; letter-spacing: -0.04em; }
+h1 span { display: block; color: #9a9fa9; }
+</style>
+<div class="brand">
+  <svg viewBox="0 0 24 24"><path d="M8.8 4.3 12 1.3l3.2 3z" fill="#ececf0"/><rect x="9.6" y="4.6" width="4.8" height="4.8" rx="1" fill="#ffc24a"/><rect x="8.2" y="9.6" width="7.6" height="1.5" rx=".4" fill="#ececf0"/><path d="M9.7 11.6h4.6l1.5 10.9H8.2z" fill="#ececf0"/></svg>
+  faros
+</div>
+<div class="pill">The DIY review agent</div>
+<h1>Your harness, your model, your rules. <span>Faros Agent turns them into a code reviewer.</span></h1>

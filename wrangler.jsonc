@@ -9,5 +9,9 @@
   // Cloudflare account you deploy from.
   "routes": [
     { "pattern": "faros.sh", "custom_domain": true }
-  ]
+  ],
+  // Required by `npx wrangler preview`, which Cloudflare runs for branch
+  // and pull request builds. Empty is enough: assets and compatibility
+  // settings are read from the top level.
+  "previews": {}
 }
